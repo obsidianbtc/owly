@@ -29,3 +29,11 @@ The generator keeps these rules, so keep them in mind when changing it or the da
 - A card's status in `hardware/cards.toml` stands until an `owly test-card` report gives it a new one. The machines listed there stay listed beside the reports' machines.
 
 `hardware/README.md` says how to add a report.
+
+## No unit tests
+
+This repository does not keep or add unit tests or any first-party test suite unless Josh specifically asks (standing policy `NO-UNIT-TESTS-1223`). Do not add `*_test.go`, `*.test.*`, `*.spec.*`, `test_*.py`, `*_test.py`, `__tests__/`, Rust `tests/*.rs` or inline `#[cfg(test)]`/`#[test]`, `[dev-dependencies]`/`[[test]]`, test-only helper packages, test runners (`cargo test`, `just test`), or test-only CI jobs.
+
+Do not disguise unit tests under `scripts/verify/`. Verify changes against real hardware/stack (`just check`, `just radio`/`just send`/`just receive`, `just owly doctor`, `just owly test-card`) before declaring done.
+
+Run `bash scripts/check-no-unit-tests.sh --diff-only` (strict mode once legacy tests are removed in Phase 3). The policy applies even when the script cannot detect a test.

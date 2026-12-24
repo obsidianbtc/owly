@@ -16,6 +16,7 @@ default:
 
 # Formatting and lints, quick enough for before each commit
 check:
+    bash scripts/check-no-unit-tests.sh --diff-only
     cargo fmt --all --check
     cargo clippy --workspace --all-targets --locked -- -D warnings
 
